@@ -17,7 +17,9 @@ This project scores 203,769 real Bitcoin transactions for money laundering risk,
 Detection figures are for periods 35 to 49, which the model never saw in training. The comparison below covers periods 43 to 49.
 
 ### What happened in period 43
-Detection collapsed in a single two-week period. The [authors of the data set](https://arxiv.org/abs/1908.02591) link this to a dark market shutting down. I compared four responses on the periods after it:
+![Illicit transactions caught by period: most are caught through period 42, almost none from period 43 on](images/monitoring.png)
+
+Detection collapsed in a single two-week period. Illicit transactions that used to score 0.82 on average now scored 0.08, so the model was treating them as safe. The [authors of the data set](https://arxiv.org/abs/1908.02591) link this to a dark market shutting down. I compared four responses on the periods after it:
 
 | Response | Transactions reviewed | Illicit caught |
 |---|---|---|
@@ -47,6 +49,7 @@ Isolation Forest failed here: at its best validation threshold it flagged everyt
 6. **Draft alert notes** with a language model (optional, off by default). A check rejects any draft that contains a number not in the evidence or that states guilt.
 
 ## Limits
+- The monitoring also raised two medium warnings, in periods 36 and 37, when alert volume fell because there was less illicit activity to find. Alert volume alone is a noisy signal, so only a drop in detection *and* volume counts as a high incident.
 - Only 23% of the transactions are labelled. Precision and recall cover labelled cases only.
 - Retraining assumes the previous period's cases were confirmed in time. In practice that can take longer.
 - The inputs are anonymized, so the project can show *which* inputs shifted but not what they mean.
