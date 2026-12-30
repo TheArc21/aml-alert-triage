@@ -14,7 +14,7 @@ This project scores 203,769 real Bitcoin transactions for money laundering risk,
 | Incident | Opened in period 43, when detection fell from 85% to about 2% |
 | Best response | Retraining plus a fixed 5% review queue: detection back up to **47%** |
 
-All figures are on periods 35 to 49, which the model never saw in training.
+Detection figures are for periods 35 to 49, which the model never saw in training. The comparison below covers periods 43 to 49.
 
 ### What happened in period 43
 Detection collapsed in a single two-week period. The [authors of the data set](https://arxiv.org/abs/1908.02591) link this to a dark market shutting down. I compared four responses on the periods after it:
